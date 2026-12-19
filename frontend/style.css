@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f2d2b;
+  background: #eef4f2;
+}
+
+header,
+.card {
+  max-width: 640px;
+  margin: 0 auto 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #d3e0dc;
+  border-radius: 12px;
+}
+
+.small {
+  max-width: 400px;
+  margin-top: 48px;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+  color: #17594f;
+}
+
+.hint {
+  margin-top: 0;
+  color: #566a66;
+}
+
+label,
+legend {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #8fa5a0;
+  border-radius: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #1d7566;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: #1d7566;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #17594f;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.plain {
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  color: #17594f;
+  background: white;
+  border: 1px solid #8fa5a0;
+}
+
+a {
+  color: #17594f;
+}
+
+.moods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.moods label {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Hide the round radio dot. The whole box is the button instead. */
+.moods input {
+  position: absolute;
+  opacity: 0;
+}
+
+.moods span {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #8fa5a0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.moods input:checked + span {
+  font-weight: 600;
+  background: #d9ede8;
+  border-color: #1d7566;
+}
+
+.moods input:focus-visible + span,
+button:focus-visible {
+  outline: 3px solid #e0a030;
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  color: #17594f;
+}
+
+.message.error {
+  color: #b3261e;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.title-row h2 {
+  margin: 0;
+}
+
+.ranges {
+  display: flex;
+  gap: 8px;
+}
+
+button.range[aria-pressed="true"] {
+  font-weight: 700;
+  background: #d9ede8;
+  border-color: #1d7566;
+}
+
+.chart-box {
+  position: relative;
+  height: 260px;
+}
+
+#history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#history li {
+  padding: 12px 0;
+  border-top: 1px solid #d3e0dc;
+}
+
+#history .when {
+  float: right;
+  color: #566a66;
+}
+
+#history p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+dt {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}

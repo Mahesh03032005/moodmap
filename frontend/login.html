@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - MoodMap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card small">
+    <h1>MoodMap</h1>
+    <p class="hint">Log in to record how you feel today.</p>
+
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Log in</button>
+      <p id="message" class="message" role="alert"></p>
+    </form>
+
+    <p>New here? <a href="signup.html">Create an account</a></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

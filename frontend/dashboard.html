@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - MoodMap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MoodMap</h1>
+    <button id="logout" class="plain" type="button">Log out</button>
+  </header>
+
+  <main class="card">
+    <h2 id="welcome">Hello!</h2>
+
+    <form id="mood-form">
+      <fieldset>
+        <legend>How do you feel?</legend>
+        <div class="moods">
+          <label><input type="radio" name="mood" value="happy" required><span>😊 Happy</span></label>
+          <label><input type="radio" name="mood" value="calm"><span>😌 Calm</span></label>
+          <label><input type="radio" name="mood" value="tired"><span>😴 Tired</span></label>
+          <label><input type="radio" name="mood" value="stressed"><span>😰 Stressed</span></label>
+          <label><input type="radio" name="mood" value="sad"><span>😢 Sad</span></label>
+          <label><input type="radio" name="mood" value="angry"><span>😠 Angry</span></label>
+        </div>
+      </fieldset>
+
+      <label for="score">Score: <strong id="score-text">5</strong> / 10</label>
+      <input id="score" type="range" min="1" max="10" value="5">
+
+      <label for="note">Note (optional)</label>
+      <textarea id="note" rows="3" maxlength="500" placeholder="What is on your mind?"></textarea>
+
+      <button type="submit">Save mood</button>
+      <p id="message" class="message" role="alert"></p>
+    </form>
+  </main>
+
+  <section id="suggestions" class="card" hidden>
+    <h2>Ideas for you</h2>
+    <dl>
+      <dt>Task</dt><dd id="task"></dd>
+      <dt>Music</dt><dd id="music"></dd>
+      <dt>Food</dt><dd id="food"></dd>
+      <dt>Challenge</dt><dd id="challenge"></dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <div class="title-row">
+      <h2>Average mood score per day</h2>
+      <div class="ranges">
+        <button class="plain range" type="button" data-days="7" aria-pressed="true">7 days</button>
+        <button class="plain range" type="button" data-days="30" aria-pressed="false">30 days</button>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="mood-chart" role="img" aria-label="Line chart of your average mood score per day"></canvas>
+    </div>
+    <p id="chart-message" class="hint"></p>
+  </section>
+
+  <section class="card">
+    <h2>Mood history</h2>
+    <p id="history-message" class="hint"></p>
+    <ul id="history"></ul>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

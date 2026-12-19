@@ -1,0 +1,11 @@
+fastapi==0.167.0
+uvicorn==0.56.0
+sqlalchemy==2.1.10
+pymysql==1.2.4
+cryptography==51.0.1
+python-dotenv==1.2.4
+bcrypt==5.1.0
+pyjwt==2.15.1
+email-validator==2.4.0
+python-multipart==0.0.34
+anthropic==2.22.0
