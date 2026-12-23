@@ -31,8 +31,9 @@ class MoodCreate(BaseModel):
 
 
 class MoodIdeas(BaseModel):
-    """The four ideas the AI must return."""
+    """What the AI must return: a short personal message and four ideas."""
 
+    message: str
     task: str
     music: str
     food: str
@@ -42,6 +43,7 @@ class MoodIdeas(BaseModel):
 class SuggestionOut(MoodIdeas):
     model_config = ConfigDict(from_attributes=True)
 
+    message: str | None = None  # moods saved before messages were added have none
     source: str
 
 

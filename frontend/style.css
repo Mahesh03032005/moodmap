@@ -216,3 +216,45 @@ dt {
 dd {
   margin: 0;
 }
+
+/* ---------- MoodMap reply ---------- */
+
+.reply {
+  border: 2px solid #1d7566;
+}
+
+.reply-message {
+  margin: 8px 0 4px;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  background: #eef7f4;
+  border-left: 4px solid #1d7566;
+  border-radius: 8px;
+}
+
+#history details {
+  margin-top: 8px;
+}
+
+#history summary {
+  display: inline-block;
+  padding: 4px 12px;
+  font-weight: 600;
+  color: #17594f;
+  border: 1px solid #8fa5a0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#history summary:focus-visible {
+  outline: 3px solid #e0a030;
+  outline-offset: 2px;
+}
+
+#history details[open] summary {
+  background: #d9ede8;
+}
+
+#history details .reply-message {
+  font-size: 1rem;
+}

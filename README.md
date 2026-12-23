@@ -1,6 +1,6 @@
 # MoodMap
 
-A web app for logging how you feel and seeing your mood over time. Each mood you save also gets four small suggestions from an AI model: a task, some music, a food idea and a 5-minute challenge.
+A web app for logging how you feel and seeing your mood over time. Each mood you save gets a reply from an AI model: a short personal message, then four ideas that suit the mood (a task, some music, a food idea and a 5-minute challenge). For example, a sad mood gets ideas such as talking to a friend or a walk outside, and a happy mood gets songs to dance to.
 
 ![MoodMap dashboard with sample data](docs/dashboard.png)
 
@@ -10,16 +10,18 @@ A web app for logging how you feel and seeing your mood over time. Each mood you
 - Log a mood (happy, calm, tired, stressed, sad or angry) with a score from 1 to 10 and an optional note
 - See a chart of your average score per day over 7 or 30 days
 - See your recent moods, newest first. Each user can only reach their own moods.
-- Get AI suggestions for each mood from a local model (Ollama with Llama 3.2) or the Claude API, chosen with one setting
+- Get an AI reply for each mood from a local model (Ollama with Llama 3.2) or the Claude API, chosen with one setting
+- The reply appears right after saving, stays on the page after a refresh, and every mood in the history has a "Show reply" button
 - If the AI is unavailable, the app shows built-in suggestions for the mood instead, so the user always gets ideas
-- If a note mentions self-harm, the challenge is always replaced with a fixed message to reach out for support, whatever the AI returns
+- If a note mentions self-harm, the message and the challenge are always replaced with a fixed message to reach out for support, whatever the AI returns
 
 **Status:** all features work with Ollama running locally. The Claude API option is written and its error handling is tested, but it has not been run with a funded API account yet.
 
 ## How the AI part works
 
 - `AI_PROVIDER` in `.env` picks the AI: `ollama` (free, runs on your own computer) or `claude` (paid API).
-- The prompt asks for JSON with exactly four keys. The reply is checked with a Pydantic model before it is saved.
+- Each request includes a short guide for the chosen mood, so the ideas fit it (for example, connection and fresh air for sad, celebration and dancing for happy).
+- The prompt asks for JSON with five keys: `message`, `task`, `music`, `food` and `challenge`. The reply is checked with a Pydantic model before it is saved.
 - Each saved suggestion records its source (`ollama`, `claude` or `built-in`), and the dashboard tells the user when built-in ideas are shown.
 
 ## Built with
@@ -50,7 +52,13 @@ A web app for logging how you feel and seeing your mood over time. Each mood you
 
 - `users`: one row per account
 - `mood_logs`: each mood, linked to its user (one user has many moods)
-- `suggestions`: the four ideas and their source, linked to their mood (one mood has at most one set)
+- `suggestions`: the reply (message and four ideas) and its source, linked to its mood (one mood has at most one reply)
+
+`create_tables.py` creates missing tables but does not add new columns. If your database was created before the `message` column existed, add it once in MySQL:
+
+```sql
+ALTER TABLE suggestions ADD COLUMN message TEXT AFTER mood_log_id;
+```
 
 ## Run it yourself
 

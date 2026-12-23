@@ -34,6 +34,7 @@ class Suggestion(Base):
     mood_log_id = Column(
         Integer, ForeignKey("mood_logs.id", ondelete="CASCADE"), unique=True, nullable=False
     )
+    message = Column(Text)
     task = Column(Text)
     music = Column(Text)
     food = Column(Text)

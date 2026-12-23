@@ -99,18 +99,47 @@ if (signupForm) {
 
 // ---------- Dashboard page ----------
 
-function showSuggestions(suggestion) {
-  document.getElementById("suggestions").hidden = !suggestion;
-  if (!suggestion) {
+const IDEA_LABELS = { task: "Try this now", music: "Music", food: "Food", challenge: "5-minute challenge" };
+
+// Builds the reply: the personal message, then the four ideas.
+function replyElements(suggestion) {
+  const parts = [];
+  if (suggestion.message) {
+    const message = document.createElement("p");
+    message.className = "reply-message";
+    message.textContent = suggestion.message;
+    parts.push(message);
+  }
+  const list = document.createElement("dl");
+  for (const [key, label] of Object.entries(IDEA_LABELS)) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const detail = document.createElement("dd");
+    detail.textContent = suggestion[key];
+    list.append(term, detail);
+  }
+  parts.push(list);
+  return parts;
+}
+
+// Shows the reply to one mood in the "MoodMap says" box.
+function showSuggestions(mood, isNew) {
+  const box = document.getElementById("suggestions");
+  box.hidden = !mood.suggestion;
+  if (!mood.suggestion) {
     return;
   }
-  for (const key of ["task", "music", "food", "challenge"]) {
-    document.getElementById(key).textContent = suggestion[key];
-  }
+  const label = isNew ? "For the mood you just saved" : "For your last mood";
+  document.getElementById("reply-for").textContent =
+    `${label}: ${EMOJI[mood.mood]} ${mood.mood} ${mood.score}/10`;
+  document.getElementById("reply-body").replaceChildren(...replyElements(mood.suggestion));
   document.getElementById("ideas-source").textContent =
-    suggestion.source === "built-in"
+    mood.suggestion.source === "built-in"
       ? "Quick ideas: the AI is not available right now."
-      : "Suggested by AI for this mood.";
+      : "Written by AI for this mood.";
+  if (isNew) {
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 async function showWelcome() {
@@ -223,6 +252,13 @@ async function showHistory() {
         note.textContent = mood.note;
         item.append(note);
       }
+      if (mood.suggestion) {
+        const reply = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Show reply";
+        reply.append(summary, ...replyElements(mood.suggestion));
+        item.append(reply);
+      }
       list.append(item);
     }
 
@@ -233,8 +269,10 @@ async function showHistory() {
     } else {
       message.textContent = "";
     }
+    return moods;
   } catch (error) {
     message.textContent = error.message;
+    return [];
   }
 }
 
@@ -245,7 +283,12 @@ if (moodForm) {
   } else {
     showWelcome();
     showChart();
-    showHistory();
+    // After a refresh, show the reply to the latest mood again.
+    showHistory().then((moods) => {
+      if (moods.length > 0) {
+        showSuggestions(moods[0], false);
+      }
+    });
   }
 
   for (const button of document.querySelectorAll(".range")) {
@@ -266,7 +309,7 @@ if (moodForm) {
     scoreText.textContent = score.value;
   });
 
-  onSubmit(moodForm, "Saving your mood...", async () => {
+  onSubmit(moodForm, "⏳ Thinking about your mood... this can take a few seconds.", async () => {
     const saved = await sendJson("/moods", {
       mood: moodForm.elements.mood.value,
       score: Number(score.value),
@@ -275,9 +318,9 @@ if (moodForm) {
 
     moodForm.reset();
     scoreText.textContent = score.value;
-    showSuggestions(saved.suggestion);
+    showMessage("Mood saved!");
+    showSuggestions(saved, true);
     showChart();
     showHistory();
-    showMessage("Mood saved!");
   });
 }
