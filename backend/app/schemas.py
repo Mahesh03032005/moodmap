@@ -30,13 +30,19 @@ class MoodCreate(BaseModel):
     note: str | None = Field(default=None, max_length=500)
 
 
-class SuggestionOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+class MoodIdeas(BaseModel):
+    """The four ideas the AI must return."""
 
     task: str
     music: str
     food: str
     challenge: str
+
+
+class SuggestionOut(MoodIdeas):
+    model_config = ConfigDict(from_attributes=True)
+
+    source: str
 
 
 class MoodOut(BaseModel):

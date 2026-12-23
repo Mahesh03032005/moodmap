@@ -38,4 +38,5 @@ class Suggestion(Base):
     music = Column(Text)
     food = Column(Text)
     challenge = Column(Text)
+    source = Column(String(20), nullable=False, server_default="ai")
     created_at = Column(DateTime, server_default=func.now())

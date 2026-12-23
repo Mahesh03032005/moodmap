@@ -9,3 +9,4 @@ pyjwt==2.15.1
 email-validator==2.4.0
 python-multipart==0.0.34
 anthropic==2.22.0
+ollama==0.6.5

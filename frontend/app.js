@@ -107,6 +107,10 @@ function showSuggestions(suggestion) {
   for (const key of ["task", "music", "food", "challenge"]) {
     document.getElementById(key).textContent = suggestion[key];
   }
+  document.getElementById("ideas-source").textContent =
+    suggestion.source === "built-in"
+      ? "Quick ideas: the AI is not available right now."
+      : "Suggested by AI for this mood.";
 }
 
 async function showWelcome() {
@@ -274,8 +278,6 @@ if (moodForm) {
     showSuggestions(saved.suggestion);
     showChart();
     showHistory();
-    showMessage(
-      saved.suggestion ? "Mood saved!" : "Mood saved! AI ideas are not available right now."
-    );
+    showMessage("Mood saved!");
   });
 }

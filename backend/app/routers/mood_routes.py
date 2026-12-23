@@ -28,10 +28,9 @@ def add_mood(
     db.add(mood)
     db.commit()
 
-    ideas = get_suggestions(data.mood, data.score, data.note)
-    if ideas is not None:
-        db.add(Suggestion(mood_log_id=mood.id, **ideas.model_dump()))
-        db.commit()
+    ideas, source = get_suggestions(data.mood, data.score, data.note)
+    db.add(Suggestion(mood_log_id=mood.id, source=source, **ideas.model_dump()))
+    db.commit()
 
     db.refresh(mood)
     return mood
